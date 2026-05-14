@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>反射神経テスト - Reflex Test</title>
+  <meta name="description" content="画面が緑に変わったら素早くタップ！反応時間を測定するシンプルな反射神経テストゲーム。">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-192.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚡ Reflex Test</h1>
+      <p class="subtitle">反応時間を測定しよう!</p>
+    </header>
+
+    <main>
+      <!-- Reaction Area -->
+      <div id="reaction-area" class="reaction-area waiting" role="button" tabindex="0" aria-label="反射テスト開始エリア">
+        <div class="area-label" id="area-label">タップしてスタート</div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-value" id="reaction-time">—</span>
+          <span class="stat-label">反応時間 (ms)</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="attempt-count">0</span>
+          <span class="stat-label">試行回数</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button id="reset-btn" class="btn secondary" aria-label="リセット">リセット</button>
+      </div>
+
+      <!-- History -->
+      <section class="history-section">
+        <h2>履歴 (過去5回)</h2>
+        <ul id="history-list" class="history-list">
+          <li class="history-empty">まだデータがありません</li>
+        </ul>
+      </section>
+
+      <!-- Donation Section -->
+      <section class="donation-section" aria-label="サポート">
+        <p>このゲームが気に入りましたか？ 開発者にコーヒーをおごる ☕</p>
+        <div class="donation-buttons">
+          <a href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer" class="donate-btn kofi" aria-label="Ko-fiでサポート">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.353.108 5.648-3.667 4.649-6.916zm-8.375 4.653c-.116.273-.358.524-.68.645-.326.119-.69.15-1.075.15H6.278c-.478 0-.886-.159-1.166-.441-.282-.283-.42-.666-.42-1.067V8.859h14.09c.262.003.449.042.619.118.337.148.523.428.523.788v1.078c0 .43-.278.758-.668.878-.258.081-.53.115-.776.115H14.43c.064.226.084.467.038.715.003.003.038.161.038.161z"/></svg>
+            Ko-fiでサポート
+          </a>
+          <a href="https://www.buymeacoffee.com/" target="_blank" rel="noopener noreferrer" class="donate-btn bmc" aria-label="Buy Me a Coffeeでサポート">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21V19H20V21H2ZM20 8V5H22V11C22 11.83 21.5 12.5 20.67 12.83C19.84 13.17 19 13 18.5 12.5L16.92 10.92L15.5 12.34L13.42 10.26L15.17 8.5L13 6.33L14.42 4.92L17.33 7.83L19 8H20ZM2 10V8H9V10H2ZM2 15V13H13V15H2Z"/></svg>
+            Buy Me a Coffee
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>すべてブラウザ内で完結。プライバシー保護。</p>
+      <p class="copyright">&copy; <span id="year"></span> Reflex Test</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
